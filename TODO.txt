@@ -1,0 +1,7 @@
+- make the profile page
+- make the research page[list of publication with name description link and image]
+-make modal for blog like research for each item
+- make a robotics project category
+- make a SWE category
+- make an ml ai category
+-  
