@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "generate:galleries": "node scripts/generate-gallery-manifests.js",
+    "generate:nav": "node scripts/generate-navigation.js",
+    "generate": "npm run generate:galleries && npm run generate:nav"
+  }
+}

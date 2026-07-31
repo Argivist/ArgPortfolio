@@ -6,7 +6,6 @@
     position: relative;
     display: inline-block;
 }
-
 .dropdown {
     position: relative; /* For proper absolute positioning of its child */
     display: inline-block;
@@ -21,21 +20,53 @@
     position: absolute; /* This makes it overlay other elements without affecting layout */
     background-color: var(--dropdown-bg);
     min-width: 160px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
 }
 
+.dropdown-content li a {
+    display: block;
+    color: var(--nav-link-color);
+    padding: 14px 16px;
+    text-align: left;
+    text-decoration: none;
+}
+
+.dropdown-content li a:hover {
+    background-color: var(--nav-link-hover-bg);
+    color: var(--nav-link-active-color);
+}
+
 /* Nav Stylisation */
-nav {
+.primary-nav {
     background-color: var(--nav-bg);
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     z-index: 100;
     display: flex;
     justify-content: center;  /* Centers the nav content horizontally */
     align-items: center;      /* Vertically centers items */
+    margin: 0;
+    color: var(--nav-link-color);
+}
+
+/* A page-specific navigation bar, for example project categories. */
+.section-nav {
+    /* Match the primary navigation visually; only its vertical position differs. */
+    background-color: var(--nav-bg);
+    position: fixed;
+    top: 44px;
+    left: 0;
+    width: 100%;
+    z-index: 90;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin: 0;
     color: var(--nav-link-color);
 }
@@ -49,15 +80,22 @@ nav {
     bottom: 0;
 }
 
+/* Pages with both navigation bars need space for each fixed bar. */
+.page-with-section-nav .padding {
+    height: 88px;
+}
+
 /* Nav List Styles */
-nav ul {
+.primary-nav > ul,
+.section-nav > ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
     display: flex;
 }
 
-nav ul li {
+.primary-nav > ul > li,
+.section-nav > ul > li {
     display: inline-block;
     margin: 0;
     text-align: center;
@@ -66,7 +104,8 @@ nav ul li {
 }
 
 /* Nav Links */
-nav ul li a {
+.primary-nav > ul > li > a,
+.section-nav > ul > li > a {
     display: block;
     color: var(--nav-link-color);
     text-align: center;
@@ -74,7 +113,8 @@ nav ul li a {
     text-decoration: none;
 }
 
-nav ul li a:hover {
+.primary-nav > ul > li > a:hover,
+.section-nav > ul > li > a:hover {
     background-color: var(--nav-link-hover-bg);
     color: var(--nav-link-active-color);
 }
@@ -94,3 +134,26 @@ nav ul li a:hover {
 .active-text{
     color: var(--nav-link-active-color);
 }
+
+.active > a {
+    color: var(--nav-link-active-color);
+}
+
+@media (max-width: 600px) {
+    .primary-nav,
+    .section-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .primary-nav > ul,
+    .section-nav > ul {
+        flex-wrap: nowrap;
+    }
+
+    .primary-nav > ul > li > a,
+    .section-nav > ul > li > a {
+        white-space: nowrap;
+    }
+}
+

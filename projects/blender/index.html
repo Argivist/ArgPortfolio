@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/nav.css">
+    <link rel="stylesheet" href="../../css/items.css">
+    <link rel="stylesheet" href="css/blender.css">
+    <link rel="stylesheet" href="css/blenderpreview.css">
+
+
+    <title>Hutton Amison-Addy</title>
+
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="page-with-section-nav">
+    <nav class="primary-nav" data-primary-nav aria-label="Main navigation">
+  <ul>
+    <li class="nav-content"><a href="/">Home</a></li>
+    <li class="nav-content"><a href="https://www.instagram.com/theworldinoneseye/">Photography</a></li>
+    <li class="dropdown nav-content">
+      <a href="#">Contact</a>
+      <ul class="dropdown-content">
+      <li><a href="https://www.linkedin.com/in/hutton-amison-addy-48647b22b/">LinkedIn</a></li>
+      <li><a href="https://www.github.com/Argivist">GitHub</a></li>
+      <li><a href="mailto:hutton.amison@ashesi.edu.gh">Email</a></li>
+      </ul>
+    </li>
+    <li class="nav-content"><a href="/projects/">Projects</a></li>
+  </ul>
+</nav>
+    <nav class="section-nav" data-project-nav aria-label="Project categories">
+  <ul>
+    <li class="nav-content"><a href="/projects/">All Projects</a></li>
+    <li class="nav-content"><a href="/projects/game/">Game Development</a></li>
+    <li class="nav-content active"><a href="/projects/blender/">Blender</a></li>
+  </ul>
+</nav>
+
+    <div class="padding">
+    </div>
+    <div class="overlay">
+
+        <!-- aditional context -->
+        <div>
+            <h1>Blender</h1>
+            <p class="desc">
+                Blender is a free and open-source 3D creation software. It supports the entirety of the 3D
+                pipeline—modeling, rigging, animation, simulation, rendering, compositing, motion tracking, and video
+                editing. I use Blender for creating 3D models, animations, and simulations. Here are some of my Blender
+                projects.
+            </p>
+        </div>
+
+        <!-- Preview -->
+        <div id="previews" data-items="data/items.csv" data-content-root="content" data-gallery-manifest="data/galleries.json"></div>
+
+    </div>
+
+
+
+</body>
+<!-- Include PapaParse from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+
+<script src="../js/loadPreviews.js" defer></script>
+
+</html>

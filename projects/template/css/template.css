@@ -1,0 +1,40 @@
+:root {
+  --nav-bg: #263238;
+  --nav-link-color: #f5f5f5;
+  --nav-link-hover-bg: #37474f;
+  --dropdown-bg: #37474f;
+  --active-bg: #546e7a;
+  --nav-link-active-color: #80deea;
+  --preview-box-border-color: #90a4ae;
+  --preview-box-mask: rgba(38, 50, 56, 0.45);
+  --preview-header-color: #fff;
+  --modal-bg-color: rgba(0, 0, 0, 0.8);
+  --modal-content-bg: #fff;
+  --close-color: #546e7a;
+  --close-hover-color: #000;
+  --sidebar-border-color: #cfd8dc;
+  --extra-image-border-color: #cfd8dc;
+}
+
+body {
+  background: #eceff1;
+  font-family: Arial, sans-serif;
+}
+
+.overlay {
+  min-height: 100vh;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+h1,
+.desc {
+  color: #263238;
+  text-align: center;
+}
+
+.desc {
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 0 20px;
+  font-size: 1.2rem;
+}

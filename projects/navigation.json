@@ -1,0 +1,22 @@
+{
+  "primaryItems": [
+    { "label": "Home", "href": "/" },
+    { "label": "Photography", "href": "https://www.instagram.com/theworldinoneseye/" }
+  ],
+  "contact": {
+    "label": "Contact",
+    "links": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/hutton-amison-addy-48647b22b/" },
+      { "label": "GitHub", "href": "https://www.github.com/Argivist" },
+      { "label": "Email", "href": "mailto:hutton.amison@ashesi.edu.gh" }
+    ]
+  },
+  "projects": {
+    "label": "Projects",
+    "href": "/projects/",
+    "categories": [
+      { "label": "Game Development", "href": "/projects/game/" },
+      { "label": "Blender", "href": "/projects/blender/" }
+    ]
+  }
+}
