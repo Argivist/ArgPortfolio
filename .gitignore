@@ -1,5 +1,6 @@
 .history
 .vscode
-.history
-.vscode
 .idea
+
+# Pre-optimisation image backups, kept locally only
+*.orig

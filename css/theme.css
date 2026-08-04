@@ -11,6 +11,9 @@
     --dropdown-bg: #634747;
     --active-bg: #675656;
 
+    /* Painted underneath the page background image while it loads. */
+    --page-bg: #333;
+
     /* Typography */
     --heading-color: #d4caca;
     --heading-shadow: none;

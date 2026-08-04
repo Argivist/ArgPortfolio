@@ -1,10 +1,19 @@
 /* Reset and the page furniture shared by every page.
    Colours come from css/theme.css; page themes override the variables. */
 
+/* Cross-fade between pages instead of flashing white on navigation.
+   Supported in Chromium browsers; ignored elsewhere. */
+@view-transition {
+    navigation: auto;
+}
+
 body {
     height: 100%;
     margin: 0;
     padding: 0;
+    /* Painted while the background image decodes, so the gap is themed
+       rather than white. Each page theme sets its own matching colour. */
+    background-color: var(--page-bg);
 }
 
 p {

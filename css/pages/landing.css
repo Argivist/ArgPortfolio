@@ -2,6 +2,10 @@
    Both pages use the default palette from css/theme.css, so this file only
    carries the background image they have in common. */
 
+:root {
+    --page-bg: #93b0ad; /* average colour of home.jpeg, shown while it loads */
+}
+
 body {
     background-image: url('../../img/home.jpeg');
     background-size: cover;

@@ -16,6 +16,9 @@
 
     /* Orange tint over gallery preview boxes. */
     --preview-box-mask: rgba(255, 149, 0, 0.408);
+
+    /* Average colour of the background image, shown while it loads. */
+    --page-bg: #425496;
 }
 
 body {

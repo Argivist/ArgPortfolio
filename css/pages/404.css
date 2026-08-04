@@ -8,6 +8,7 @@
     --active-bg: #FF6347;           /* Tomato red for active elements */
     --body-text-color: #f5c646;     /* Warm yellow for body text */
     --heading-color: #FFDAB9;       /* Peach puff for soft headings */
+    --page-bg: #d3624b;             /* Average colour of the background image */
 }
 
 body {
