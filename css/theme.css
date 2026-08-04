@@ -1,0 +1,42 @@
+/* Site-wide design tokens.
+   Load this first on every page. Page and project themes override only the
+   values they need; everything else falls back to what is defined here. */
+
+:root {
+    /* Navigation */
+    --nav-bg: #333;
+    --nav-link-color: #fff;
+    --nav-link-hover-bg: #111;
+    --nav-link-active-color: #fff;
+    --dropdown-bg: #634747;
+    --active-bg: #675656;
+
+    /* Typography */
+    --heading-color: #d4caca;
+    --heading-shadow: none;
+    --desc-color: var(--nav-link-color);
+    --body-text-color: #f5c646;
+
+    /* Interest cards (home page) */
+    --interest-hover: #ffffff50;
+    --interest-hover-bg: rgba(255, 255, 255, 0.8);
+    --interest-text-color: #333;
+
+    /* Gallery preview boxes */
+    --preview-box-border-color: #ccc;
+    --preview-box-mask: rgba(0, 0, 0, 0.5);
+
+    /* Gallery preview headers */
+    --preview-header-bg: var(--nav-bg, #333);
+    --preview-header-color: var(--nav-link-color, #fff);
+
+    /* Gallery modal */
+    --modal-bg-color: rgba(0, 0, 0, 0.8);
+    --modal-content-bg: #fff;
+    --sidebar-border-color: #ccc;
+    --extra-image-border-color: #ccc;
+
+    /* Modal close button */
+    --close-color: #aaa;
+    --close-hover-color: #000;
+}

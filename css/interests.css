@@ -1,0 +1,138 @@
+/* Interest card grid used on the home page.
+   Each card is a background image with a description that expands on hover. */
+
+/* Container for all interests */
+.interests {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Individual interest item */
+.interest {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    aspect-ratio: 16 / 9; /* Maintains uniform aspect ratio */
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Description container */
+.intdesc {
+    position: absolute;
+    inset: 0;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: background-color 1s ease, color 1s ease;
+}
+
+/* Title styling */
+.intdesc h3 {
+    margin: 0;
+    font-size: 1.8em;
+    text-align: center;
+    color: var(--interest-text-color);
+}
+
+/* Description paragraph initially hidden and collapsed */
+.intdesc p {
+    opacity: 0;
+    max-height: 0;
+    overflow-y: hidden;
+    transition: opacity 0.5s ease, max-height 0.5s ease;
+    margin: 5px 0 0;
+}
+
+/* On hover, reveal the paragraph up to 150px; scroll if longer */
+.intdesc:hover p {
+    opacity: 1;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+/* Hover effects for text container */
+.interest:hover .intdesc {
+    background-color: var(--interest-hover-bg);
+    color: var(--interest-text-color);
+}
+
+.interest:hover h3,
+.interest:hover p {
+    color: white;
+    transition: color 1s ease;
+}
+
+/* Background image per interest */
+.f1 {
+    background-image: url('https://corp.formula1.com/wp-content/uploads/2023/02/GettyImages-1240545798-scaled.jpg');
+}
+
+.space {
+    background-image: url('https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2010/04/hubble_captures_spectacular_landscape_in_the_carina_nebula/9994172-2-eng-GB/Hubble_captures_spectacular_landscape_in_the_Carina_Nebula_pillars.jpg');
+}
+
+.robotics {
+    background-image: url('https://www.roboticgizmos.com/wp-content/uploads/2022/11/17/Limo-AI-Modular-Mobile-Robot-640x469.jpg');
+}
+
+.gamedev {
+    background-image: url('https://tutorials.eu/wp-content/uploads/2020/04/unity4.jpg');
+}
+
+.stem {
+    background-image: url('https://www.edsmart.org/wp-content/uploads/2024/04/what_does_STEM_mean.jpg');
+}
+
+.nature {
+    background-image: url('../img/nature.jpg');
+}
+
+.sharedKnowledge {
+    background-image: url('https://www.kpsol.com/wp-content/uploads/2022/10/benefits-of-knowledge-sharing.png');
+}
+
+.manymore {
+    background-image: url('https://images.crutchfieldonline.com/ImageBank/v20220512113800/ImageHandler/scale/978/978/core/learn/article/1111/1111-ocular.jpg');
+}
+
+/* Tinted overlay shown on hover, one colour per interest */
+.f1:hover .intdesc {
+    background-color: rgba(255, 0, 0, 0.58);
+}
+
+.space:hover .intdesc {
+    background-color: rgba(0, 0, 255, 0.58);
+}
+
+.robotics:hover .intdesc {
+    background-color: rgba(0, 255, 0, 0.58);
+}
+
+.gamedev:hover .intdesc {
+    background-color: rgba(255, 255, 0, 0.58);
+}
+
+.stem:hover .intdesc {
+    background-color: rgba(255, 0, 255, 0.58);
+}
+
+.nature:hover .intdesc {
+    background-color: rgba(0, 255, 255, 0.58);
+}
+
+.sharedKnowledge:hover .intdesc {
+    background-color: rgba(117, 224, 228, 0.829);
+}
+
+.manymore:hover .intdesc {
+    background-color: rgba(0, 38, 255, 0.58);
+}

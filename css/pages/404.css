@@ -1,0 +1,21 @@
+/* Not-found page: warm red/orange palette over a warning background. */
+
+:root {
+    --nav-bg: #B22222;              /* Firebrick red for a bold navigation background */
+    --nav-link-color: #fff;         /* White for clear, contrasting text */
+    --nav-link-hover-bg: #8B0000;   /* Dark red for hover states */
+    --dropdown-bg: #FF8C00;         /* Dark orange for dropdown menus */
+    --active-bg: #FF6347;           /* Tomato red for active elements */
+    --body-text-color: #f5c646;     /* Warm yellow for body text */
+    --heading-color: #FFDAB9;       /* Peach puff for soft headings */
+}
+
+body {
+    background-image: url('https://png.pngtree.com/background/20220714/original/pngtree-internet-network-warning-404-error-page-or-file-not-found-for-picture-image_1607205.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 15%;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+}

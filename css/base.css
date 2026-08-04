@@ -1,0 +1,53 @@
+/* Reset and the page furniture shared by every page.
+   Colours come from css/theme.css; page themes override the variables. */
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    white-space: pre-line; /* preserves newlines, but collapses extra spaces */
+}
+
+/* Tint layer that sits behind page content. */
+.overlay {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1; /* Keeps it behind your content */
+}
+
+/* A full-height centred band of content. */
+.section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.mi {
+    padding: 20px;
+    font-size: 4em;
+    color: var(--nav-link-color);
+}
+
+h1 {
+    color: var(--heading-color);
+    font-size: 50px;
+    text-align: center;
+    text-shadow: var(--heading-shadow);
+}
+
+.desc {
+    color: var(--desc-color);
+    font-size: 30px;
+    text-align: center;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    /* large gap between left and right edges */
+    margin-left: 20%;
+    margin-right: 20%;
+}

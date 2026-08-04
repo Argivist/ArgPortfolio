@@ -9,20 +9,27 @@ projects/
   js/loadPreviews.js             Shared preview and modal behaviour
   blender/                       One project category
     index.html
+    css/theme.css                Category palette and background
     data/items.csv               Project entries
     data/galleries.json          Generated list of additional images
     content/<project-name>/      Main and additional media
   template/                      Copy this to begin a new category
 ```
 
+Every category has the same stylesheet layout: the shared site files come from
+`/css`, and `css/theme.css` inside the category overrides the design tokens it
+wants to change. See the root `README.md` for the full stylesheet order.
+
 ## Create a category
 
 1. Copy `projects/template` and rename the copy, for example `projects/robotics`.
-2. In its `index.html`, update the title, heading, description, and theme stylesheet.
-3. Add one row per project to `data/items.csv`.
-4. For image projects, place the main image at `content/<project-name>/main.jpg`.
-5. Put additional gallery images in the same folder with any filename except `main.*`.
-6. Run `npm run generate:galleries` after adding, deleting, or renaming gallery images. Commit the resulting `data/galleries.json` file with the rest of the project.
+2. In its `index.html`, update the title, heading, and description. Leave the
+   stylesheet links alone; they already point at the right files.
+3. Set the category's colours and background image in its `css/theme.css`.
+4. Add one row per project to `data/items.csv`.
+5. For image projects, place the main image at `content/<project-name>/main.jpg`.
+6. Put additional gallery images in the same folder with any filename except `main.*`.
+7. Run `npm run generate:galleries` after adding, deleting, or renaming gallery images. Commit the resulting `data/galleries.json` file with the rest of the project.
 
 ## `items.csv` columns
 
