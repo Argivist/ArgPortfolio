@@ -144,6 +144,14 @@
     .section-nav {
         justify-content: flex-start;
         overflow-x: auto;
+        overflow-y: hidden;
+        /* Still swipeable sideways, but without a visible scrollbar. */
+        scrollbar-width: none;
+    }
+
+    .primary-nav::-webkit-scrollbar,
+    .section-nav::-webkit-scrollbar {
+        display: none;
     }
 
     .primary-nav > ul,
