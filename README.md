@@ -12,9 +12,10 @@ css/
   gallery.css      Project preview grid, modal, and image lightbox
   interests.css    Interest card grid on the home page
   pages/
-    landing.css    Home page and projects index
+    landing.css    Core theme (navy/gold): home, projects index, research, contact
     404.css        Not-found page
-    research.css   Research page
+    research.css   Research page (loads after landing.css)
+    contact.css    Contact page (loads after landing.css)
 ```
 
 Each project category keeps its own theme at `projects/<name>/css/theme.css`.

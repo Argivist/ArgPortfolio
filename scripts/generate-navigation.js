@@ -209,10 +209,6 @@ function renderPrimaryNav(pagePath) {
     (item) => renderLinkItem(item, pagePath)
   );
 
-  items.push(
-    renderDropdown(navigation.contact)
-  );
-
   if (pagePath.startsWith("/projects/")) {
     items.push(
       renderLinkItem(
@@ -228,6 +224,17 @@ function renderPrimaryNav(pagePath) {
       })
     );
   }
+
+  // Photography, then Contact, always come last.
+  if (navigation.photography) {
+    items.push(
+      renderLinkItem(navigation.photography, pagePath)
+    );
+  }
+
+  items.push(
+    renderDropdown(navigation.contact, pagePath)
+  );
 
   return `
   <ul>
@@ -284,7 +291,16 @@ function renderLinkItem(item, pagePath) {
 }
 
 
-function renderDropdown(item) {
+function renderDropdown(item, pagePath) {
+  const isActive =
+    Boolean(item.href) &&
+    isInternal(item.href) &&
+    normalisePath(item.href) === pagePath;
+
+  const classes = isActive
+    ? "dropdown nav-content active active-text"
+    : "dropdown nav-content";
+
   const links = item.links
     .map(
       (child) => `        <li>
@@ -293,7 +309,7 @@ function renderDropdown(item) {
     )
     .join("\n");
 
-  return `    <li class="dropdown nav-content">
+  return `    <li class="${classes}">
       <a href="${escapeHtml(item.href || "#")}">${escapeHtml(item.label)}</a>
       <ul class="dropdown-content">
 ${links}

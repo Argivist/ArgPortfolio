@@ -28,14 +28,30 @@
     /* Gallery preview boxes */
     --preview-box-border-color: #ccc;
     --preview-box-mask: rgba(0, 0, 0, 0.5);
+    --preview-placeholder-bg: linear-gradient(135deg, #555 0%, #222 100%);
 
     /* Gallery preview headers */
     --preview-header-bg: var(--nav-bg, #333);
     --preview-header-color: var(--nav-link-color, #fff);
 
+    /* Gallery list layout rows */
+    --list-card-bg: #fff;
+    --list-card-text: #222;
+    --list-card-muted: #666;
+    --list-card-accent: #333;
+    --list-card-accent-text: #0b5394;
+
+    /* Article modal (paper-style reading view) */
+    --article-bg: #fff;
+    --article-text: #222;
+    --article-muted: #666;
+    --article-accent: #333;
+    --article-accent-text: #0b5394;
+
     /* Gallery modal */
     --modal-bg-color: rgba(0, 0, 0, 0.8);
     --modal-content-bg: #fff;
+    --modal-accent-color: #0b5394;
     --sidebar-border-color: #ccc;
     --extra-image-border-color: #ccc;
 

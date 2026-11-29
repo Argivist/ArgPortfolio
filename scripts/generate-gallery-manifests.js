@@ -1,15 +1,17 @@
 const fs = require("fs");
 const path = require("path");
 
-const projectsDirectory = path.resolve(__dirname, "..", "projects");
-const projectDirectories = fs.readdirSync(projectsDirectory, { withFileTypes: true });
+const root = path.resolve(__dirname, "..");
+const projectsDirectory = path.join(root, "projects");
 
-for (const project of projectDirectories) {
-  if (!project.isDirectory() || project.name === "js") {
-    continue;
-  }
+// Every project category, plus the research page, which uses the same layout.
+const galleryRoots = fs
+  .readdirSync(projectsDirectory, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && entry.name !== "js")
+  .map((entry) => path.join(projectsDirectory, entry.name));
+galleryRoots.push(path.join(root, "research"));
 
-  const projectPath = path.join(projectsDirectory, project.name);
+for (const projectPath of galleryRoots) {
   const contentPath = path.join(projectPath, "content");
   const dataPath = path.join(projectPath, "data");
   const galleries = {};

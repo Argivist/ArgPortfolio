@@ -7,6 +7,13 @@
     navigation: auto;
 }
 
+/* Stop the rubber-band bounce when scrolling past the top or bottom of a page,
+   which otherwise drags the fixed background and the overlay with it. */
+html,
+body {
+    overscroll-behavior: none;
+}
+
 body {
     height: 100%;
     margin: 0;
@@ -25,6 +32,7 @@ p {
     position: absolute;
     left: 0;
     width: 100%;
+    min-height: 100vh; /* tint the whole screen even when content is short */
     background-color: rgba(0, 0, 0, 0.5);
     z-index: -1; /* Keeps it behind your content */
 }

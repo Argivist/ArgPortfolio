@@ -40,6 +40,11 @@ document.addEventListener("DOMContentLoaded", () => {
     .catch((error) => console.error("Error loading project data:", error));
 
   function createPreview(row, projectIndex) {
+    if (previews.dataset.layout === "list") {
+      createListPreview(row, projectIndex);
+      return;
+    }
+
     const previewBox = document.createElement("div");
     previewBox.classList.add("preview-box");
     previewBox.appendChild(createPreviewMedia(row));
@@ -53,8 +58,87 @@ document.addEventListener("DOMContentLoaded", () => {
     previews.appendChild(previewBox);
   }
 
+  // List layout (data-layout="list"): one full-width row per entry, with the
+  // thumbnail on the left and the title, byline, excerpt and link on the right.
+  function createListPreview(row, projectIndex) {
+    const item = document.createElement("article");
+    item.classList.add("preview-row");
+    applyAccent(item, row);
+
+    const thumbnail = document.createElement("div");
+    thumbnail.classList.add("preview-row-thumbnail");
+    thumbnail.appendChild(createPreviewMedia(row));
+    item.appendChild(thumbnail);
+
+    const body = document.createElement("div");
+    body.classList.add("preview-row-body");
+
+    const title = document.createElement("h2");
+    title.classList.add("preview-row-title");
+    title.textContent = row.header;
+    body.appendChild(title);
+
+    if (row.meta && row.meta.trim()) {
+      const meta = document.createElement("p");
+      meta.classList.add("preview-row-meta");
+      meta.textContent = row.meta.trim();
+      body.appendChild(meta);
+    }
+
+    const excerpt = document.createElement("p");
+    excerpt.classList.add("preview-row-excerpt");
+    excerpt.textContent = excerptOf(row.description);
+    body.appendChild(excerpt);
+
+    const actions = document.createElement("div");
+    actions.classList.add("preview-row-actions");
+
+    const details = document.createElement("button");
+    details.type = "button";
+    details.classList.add("preview-row-details");
+    details.textContent = "Read more";
+    actions.appendChild(details);
+
+    if (row.link && row.link.trim()) {
+      const link = document.createElement("a");
+      link.classList.add("preview-row-link");
+      link.href = row.link.trim();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Full text ↗";
+      // Follow the link without also opening the modal.
+      link.addEventListener("click", (event) => event.stopPropagation());
+      actions.appendChild(link);
+    }
+
+    body.appendChild(actions);
+    item.appendChild(body);
+
+    item.addEventListener("click", () => openModal(projectIndex));
+    previews.appendChild(item);
+  }
+
+  // Plain-text opening of a description: headings dropped, trimmed to a word.
+  function excerptOf(html, maxLength = 320) {
+    const container = document.createElement("div");
+    container.innerHTML = html || "";
+    container.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading) => heading.remove());
+    const text = container.textContent.replace(/\s+/g, " ").trim();
+    if (text.length <= maxLength) {
+      return text;
+    }
+    return `${text.slice(0, text.lastIndexOf(" ", maxLength))}…`;
+  }
+
   function createPreviewMedia(row) {
     const mediaType = row.mediaType?.toLowerCase();
+
+    // Entries without media (common for research papers) get a themed tile.
+    if (!hasMedia(row)) {
+      const placeholder = document.createElement("div");
+      placeholder.classList.add("preview-placeholder");
+      return placeholder;
+    }
 
     if (mediaType === "youtube") {
       const image = document.createElement("img");
@@ -134,10 +218,30 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const mediaContainer = document.createElement("div");
-    mediaContainer.classList.add("modal-image-container");
-    mediaContainer.appendChild(createModalMedia(row));
-    modalContent.appendChild(mediaContainer);
+    // Article modal (data-modal="article"): a formal, paper-style reading view.
+    if (previews.dataset.modal === "article") {
+      modalContent.classList.add("modal-article");
+      applyAccent(modalContent, row);
+      modalContent.appendChild(createArticle(row));
+      modal.appendChild(modalContent);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+      document.body.appendChild(modal);
+      modal.style.display = "block";
+      return;
+    }
+
+    if (hasMedia(row)) {
+      const mediaContainer = document.createElement("div");
+      mediaContainer.classList.add("modal-image-container");
+      mediaContainer.appendChild(createModalMedia(row));
+      modalContent.appendChild(mediaContainer);
+    } else {
+      modalContent.classList.add("modal-content-text-only");
+    }
 
     const sidebar = document.createElement("div");
     sidebar.classList.add("modal-sidebar");
@@ -146,10 +250,29 @@ document.addEventListener("DOMContentLoaded", () => {
     heading.textContent = row.header;
     sidebar.appendChild(heading);
 
+    // Optional `meta` column: a byline such as "2026 · Venue · Co-authors".
+    if (row.meta && row.meta.trim()) {
+      const meta = document.createElement("p");
+      meta.classList.add("modal-meta");
+      meta.textContent = row.meta.trim();
+      sidebar.appendChild(meta);
+    }
+
     const description = document.createElement("div");
     description.classList.add("modal-description");
     description.innerHTML = `<p>${row.description || ""}</p>`;
     sidebar.appendChild(description);
+
+    // Optional `link` column: the paper, PDF, DOI, or repository.
+    if (row.link && row.link.trim()) {
+      const link = document.createElement("a");
+      link.classList.add("modal-link");
+      link.href = row.link.trim();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Read the full work ↗";
+      sidebar.appendChild(link);
+    }
 
     const extraImages = document.createElement("div");
     extraImages.classList.add("extra-images-container");
@@ -174,6 +297,71 @@ document.addEventListener("DOMContentLoaded", () => {
       modal.remove();
       openModal((index + projects.length) % projects.length);
     }
+  }
+
+  // Title block, cover figure, body text, then the remaining figures.
+  function createArticle(row) {
+    const article = document.createElement("article");
+
+    const header = document.createElement("header");
+    header.classList.add("article-header");
+
+    if (row.classification && row.classification.trim()) {
+      const kicker = document.createElement("p");
+      kicker.classList.add("article-kicker");
+      kicker.textContent = row.classification.trim();
+      header.appendChild(kicker);
+    }
+
+    const title = document.createElement("h2");
+    title.classList.add("article-title");
+    title.textContent = row.header;
+    header.appendChild(title);
+
+    if (row.meta && row.meta.trim()) {
+      const meta = document.createElement("p");
+      meta.classList.add("article-meta");
+      meta.textContent = row.meta.trim();
+      header.appendChild(meta);
+    }
+
+    if (row.link && row.link.trim()) {
+      const link = document.createElement("a");
+      link.classList.add("article-link");
+      link.href = row.link.trim();
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Read the full text ↗";
+      header.appendChild(link);
+    }
+
+    article.appendChild(header);
+
+    if (hasMedia(row)) {
+      const cover = document.createElement("figure");
+      cover.classList.add("article-cover");
+      cover.appendChild(createModalMedia(row));
+      article.appendChild(cover);
+    }
+
+    const body = document.createElement("div");
+    body.classList.add("article-body");
+    body.innerHTML = row.description || "";
+    article.appendChild(body);
+
+    if (row.otherImagesFolder && (galleries[row.otherImagesFolder] || []).length) {
+      const figuresHeading = document.createElement("h3");
+      figuresHeading.classList.add("article-figures-heading");
+      figuresHeading.textContent = "Figures";
+      article.appendChild(figuresHeading);
+
+      const figures = document.createElement("div");
+      figures.classList.add("extra-images-container", "article-figures");
+      loadExtraImages(row.otherImagesFolder, figures);
+      article.appendChild(figures);
+    }
+
+    return article;
   }
 
   function createModalMedia(row) {
@@ -228,6 +416,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       });
     });
+  }
+
+  // Optional `accent` column: a CSS colour for the entry's colour tab,
+  // e.g. #e0b860. Blank falls back to the theme accent.
+  function applyAccent(element, row) {
+    if (row.accent && row.accent.trim()) {
+      element.style.setProperty("--entry-accent", row.accent.trim());
+    }
+  }
+
+  function hasMedia(row) {
+    return Boolean(row.mainMedia && row.mainMedia.trim());
   }
 
   function youtubeId(value) {
