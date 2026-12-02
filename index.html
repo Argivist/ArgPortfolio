@@ -11,9 +11,17 @@
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/interests.css">
   <link rel="stylesheet" href="css/pages/landing.css">
+  <link rel="stylesheet" href="css/pages/home.css">
   <link rel="preload" as="image" href="img/home.jpeg">
 
   <title>Hutton Amison-Addy</title>
+  <meta name="description"
+    content="Hi, I'm Hutton! I build robots, simulations and game worlds, driven by curiosity about technology, nature and the universe.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hutton Amison-Addy">
+  <meta property="og:description"
+    content="I build robots, simulations and game worlds, driven by curiosity about technology, nature and the universe.">
+  <meta property="og:image" content="/img/home.jpeg">
 
 </head>
 
@@ -65,68 +73,83 @@
 
     <div class="thisisme section">
       <h1>This is me!</h1>
-      <p class="desc">Hi, I'm Hutton! A tech enthusiast driven by curiosity and a passion for innovation. I thrive on learning new technologies, exploring the intersection of robotics, AI, and space science. Beyond tech, I’m fascinated by the wonders of nature and the universe, always seeking to understand and create.</p>
+      <p class="desc">Hi, I'm Hutton! I build robots, simulations and game worlds. Curiosity is how I learn: I take an idea, build it, and see what it teaches me. That's taken me from simulating cars that talk to each other, to a robot finding its way around campus, to a game world grown from noise. Beyond the screen, it pulls me toward nature and the universe, and I can't wait to see where it leads next.</p>
+      <!-- Hidden until the Profile page is finished: remove the comment markers to show it again.
+      <div class="learn-more-wrap">
+        <a href="/profile/" class="learn-more">Learn more about me</a>
+      </div>
+      -->
+      <a class="scroll-cue" href="#interests" aria-label="Scroll to my interests">&#8595;</a>
     </div>
 
-    <div class="interests section">
+    <div class="interests section" id="interests">
       <h2 class="mi">My Interests</h2>
 
-      <div class="interest robotics">
+      <a class="interest robotics" href="/research/">
         <div class="intdesc">
           <h3>AI and Robotics</h3>
-          <p>Currently learning about AI and Robotics; add more details here.</p>
+          <p>Currently learning about AI and Robotics, and building robots to learn from.</p>
         </div>
-      </div>
+      </a>
 
-      <div class="interest gamedev">
+      <a class="interest gamedev" href="/projects/game/">
         <div class="intdesc">
           <h3>Game Development</h3>
           <p>Bringing imaginations as close to realism as ever.</p>
         </div>
-      </div>
+      </a>
 
-      <div class="interest space">
+      <div tabindex="0" class="interest space">
         <div class="intdesc">
           <h3>Space &amp; the Universe</h3>
           <p>Exploring the cosmos and beyond.</p>
         </div>
       </div>
 
-      <div class="interest stem">
+      <div tabindex="0" class="interest stem">
         <div class="intdesc">
           <h3>STEM in General</h3>
           <p>Passionate about all things science and technology.</p>
         </div>
       </div>
 
-      <div class="interest nature">
+      <a class="interest nature" href="https://www.instagram.com/theworldinoneseye/">
         <div class="intdesc">
           <h3>Nature</h3>
           <p>Connecting with the natural world, with heavy inspiration from solarpunk.</p>
         </div>
-      </div>
+      </a>
 
-      <div class="interest f1">
+      <div tabindex="0" class="interest f1">
         <div class="intdesc">
           <h3>Formula 1</h3>
-          <p class="desclong">Which sport spans the globe, with races stretching for miles and keeping you on edge, where drivers and teams extract every possible advantage with no margin for error.</p>
+          <p class="desclong">What sport spans the globe, where every race comes down to fractions of a second and teams fight for every advantage with no margin for error?</p>
         </div>
       </div>
 
-      <div class="interest sharedKnowledge">
+      <div tabindex="0" class="interest sharedKnowledge">
         <div class="intdesc">
           <h3>Sharing Knowledge</h3>
           <p class="desclong">“A candle loses nothing by lighting another candle.”</p>
         </div>
       </div>
 
-      <div class="interest manymore">
+      <div tabindex="0" class="interest manymore">
         <div class="intdesc">
           <h3>Many More</h3>
-          <p class="desclong">Meeting new people, learning new things, new interests are bound to arise</p>
+          <p class="desclong">Meeting new people, learning new things, new interests are bound to arise.</p>
         </div>
       </div>
     </div>
+
+    <footer class="site-footer">
+      <a href="https://www.github.com/Argivist">GitHub</a>
+      <a href="https://www.linkedin.com/in/hutton-amison-addy-48647b22b/">LinkedIn</a>
+      <a href="mailto:hutton.amison@ashesi.edu.gh">Email</a>
+      <a href="https://www.instagram.com/theworldinoneseye/">Photography</a>
+      <small>&copy; 2026 Hutton Amison-Addy</small>
+      <small class="photo-credits">Photos: <a href="https://commons.wikimedia.org/wiki/File:2016_Malaysian_GP_opening_lap_1.jpg">Formula 1</a> by Morio, <a href="https://commons.wikimedia.org/wiki/File:The_Maughan_Library_-_2017-09-16-1.jpg">Maughan Library</a> by Colin (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Fibroblastid_(BPAE).jpg">STEM cells</a> by Heiti Paves (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://esahubble.org/images/heic1007e/">Carina Nebula</a> by NASA, ESA, M. Livio, the Hubble Heritage Team and the Hubble 20th Anniversary Team (STScI) (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). All resized.</small>
+    </footer>
 
   </div>
 </body>

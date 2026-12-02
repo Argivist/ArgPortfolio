@@ -38,3 +38,23 @@ body {
 
 /* The overlay keeps base.css's neutral black tint: a coloured tint flattens
    the photo, while plain black lets it keep its own colours. */
+
+/* Touch devices (iOS Safari in particular) ignore background-attachment:
+   fixed and stretch the photo over the whole page height. Pin the photo to a
+   fixed layer behind the page instead, which looks the same as on desktop. */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        background-image: none;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url('../../img/home.jpeg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center 15%;
+    }
+}

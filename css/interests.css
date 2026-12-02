@@ -21,6 +21,13 @@
     cursor: pointer;
 }
 
+/* Cards that link somewhere keep the card look, not the link look. */
+a.interest {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
 /* Description container */
 .intdesc {
     position: absolute;
@@ -40,7 +47,8 @@
     margin: 0;
     font-size: 1.8em;
     text-align: center;
-    color: var(--interest-text-color);
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
 }
 
 /* Description paragraph initially hidden and collapsed */
@@ -53,43 +61,47 @@
 }
 
 /* On hover, reveal the paragraph up to 150px; scroll if longer */
-.intdesc:hover p {
+.interest:hover .intdesc p,
+.interest:focus .intdesc p {
     opacity: 1;
     max-height: 150px;
     overflow-y: auto;
 }
 
 /* Hover effects for text container */
-.interest:hover .intdesc {
+.interest:hover .intdesc,
+.interest:focus .intdesc {
     background-color: var(--interest-hover-bg);
     color: var(--interest-text-color);
 }
 
 .interest:hover h3,
-.interest:hover p {
+.interest:hover p,
+.interest:focus h3,
+.interest:focus p {
     color: white;
     transition: color 1s ease;
 }
 
 /* Background image per interest */
 .f1 {
-    background-image: url('https://corp.formula1.com/wp-content/uploads/2023/02/GettyImages-1240545798-scaled.jpg');
+    background-image: url('../img/interests/f1.jpg');
 }
 
 .space {
-    background-image: url('https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2010/04/hubble_captures_spectacular_landscape_in_the_carina_nebula/9994172-2-eng-GB/Hubble_captures_spectacular_landscape_in_the_Carina_Nebula_pillars.jpg');
+    background-image: url('../img/interests/space.jpg');
 }
 
 .robotics {
-    background-image: url('https://www.roboticgizmos.com/wp-content/uploads/2022/11/17/Limo-AI-Modular-Mobile-Robot-640x469.jpg');
+    background-image: url('../img/interests/robotics.jpg');
 }
 
 .gamedev {
-    background-image: url('https://tutorials.eu/wp-content/uploads/2020/04/unity4.jpg');
+    background-image: url('../img/interests/gamedev.jpg');
 }
 
 .stem {
-    background-image: url('https://www.edsmart.org/wp-content/uploads/2024/04/what_does_STEM_mean.jpg');
+    background-image: url('../img/interests/stem.jpg');
 }
 
 .nature {
@@ -97,42 +109,42 @@
 }
 
 .sharedKnowledge {
-    background-image: url('https://www.kpsol.com/wp-content/uploads/2022/10/benefits-of-knowledge-sharing.png');
+    background-image: url('../img/interests/sharedknowledge.jpg');
 }
 
 .manymore {
-    background-image: url('https://images.crutchfieldonline.com/ImageBank/v20220512113800/ImageHandler/scale/978/978/core/learn/article/1111/1111-ocular.jpg');
+    background-image: url('../img/interests/manymore.jpg');
 }
 
 /* Tinted overlay shown on hover, one colour per interest */
-.f1:hover .intdesc {
+.f1:is(:hover, :focus) .intdesc {
     background-color: rgba(255, 0, 0, 0.58);
 }
 
-.space:hover .intdesc {
+.space:is(:hover, :focus) .intdesc {
     background-color: rgba(0, 0, 255, 0.58);
 }
 
-.robotics:hover .intdesc {
+.robotics:is(:hover, :focus) .intdesc {
     background-color: rgba(0, 255, 0, 0.58);
 }
 
-.gamedev:hover .intdesc {
+.gamedev:is(:hover, :focus) .intdesc {
     background-color: rgba(255, 255, 0, 0.58);
 }
 
-.stem:hover .intdesc {
+.stem:is(:hover, :focus) .intdesc {
     background-color: rgba(255, 0, 255, 0.58);
 }
 
-.nature:hover .intdesc {
+.nature:is(:hover, :focus) .intdesc {
     background-color: rgba(0, 255, 255, 0.58);
 }
 
-.sharedKnowledge:hover .intdesc {
+.sharedKnowledge:is(:hover, :focus) .intdesc {
     background-color: rgba(117, 224, 228, 0.829);
 }
 
-.manymore:hover .intdesc {
+.manymore:is(:hover, :focus) .intdesc {
     background-color: rgba(0, 38, 255, 0.58);
 }

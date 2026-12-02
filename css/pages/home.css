@@ -1,0 +1,183 @@
+/* Home page only. Loads after landing.css and adds motion and finishing
+   touches; it does not restyle anything the rest of the site shares. */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- Hero: fades up on load, with a cue to scroll ---------- */
+
+.thisisme {
+    position: relative;
+}
+
+.thisisme h1,
+.thisisme .desc {
+    animation: rise-in 0.9s ease-out both;
+}
+
+.thisisme .desc {
+    animation-delay: 0.25s;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+.scroll-cue {
+    position: absolute;
+    bottom: 70px; /* clear of the navbar spacer that pushes the hero down */
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--nav-link-color);
+    font-size: 34px;
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    animation: rise-in 0.9s ease-out 0.6s both, bob 2s ease-in-out 1.5s infinite;
+}
+
+.scroll-cue:hover {
+    color: var(--heading-color);
+}
+
+@keyframes bob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 8px; }
+}
+
+/* "Learn more about me": styled like a tab from the navigation bar, so it
+   reads as part of the site's own navy and gold set. */
+.learn-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    animation: rise-in 0.9s ease-out 0.45s both;
+}
+
+.learn-more {
+    display: block;
+    padding: 14px 22px;
+    background-color: var(--nav-bg);
+    color: var(--nav-link-color);
+    font-size: 20px;
+    text-decoration: none;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.learn-more:hover,
+.learn-more:focus-visible {
+    background-color: var(--nav-link-hover-bg);
+    color: var(--nav-link-active-color);
+}
+
+@media (max-width: 600px) {
+    .learn-more {
+        font-size: 17px;
+    }
+}
+
+/* ---------- Interest cards ---------- */
+
+/* The grid fills a full screen height; keep its rows packed at the 20px gap
+   and centred, instead of stretched apart on tall screens. */
+.interests {
+    align-content: center;
+}
+
+/* "My Interests" sits in the grid's first cell. Its default heading margins
+   made that row taller than a card, opening a bigger gap under the first row
+   of cards than between the others. */
+.interests .mi {
+    margin: 0;
+}
+
+/* The photo sits on its own layer so it can zoom slowly on hover while the
+   card itself stays put. */
+.interest::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    transition: transform 0.8s ease;
+}
+
+.interest:hover::before,
+.interest:focus::before {
+    transform: scale(1.08);
+}
+
+/* Cards rise into view as you scroll (browsers that support scroll-driven
+   animations; elsewhere they simply appear). */
+@supports (animation-timeline: view()) {
+    .interests > * {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+    }
+}
+
+/* ---------- Footer: same navy bar as the navigation ---------- */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 24px;
+    padding: 18px 16px;
+    background-color: var(--nav-bg);
+    color: var(--nav-link-color);
+    font-size: 15px;
+}
+
+.site-footer a {
+    color: var(--nav-link-color);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: var(--nav-link-active-color);
+}
+
+.site-footer small {
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+/* Credits for the Creative Commons card photos: their own line, smaller. */
+.site-footer .photo-credits {
+    flex-basis: 100%;
+    font-size: 12px;
+    text-align: center;
+}
+
+.site-footer .photo-credits a {
+    text-decoration: underline;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Phones: keep the intro and button clear of the scroll cue below them. */
+@media (max-width: 600px) {
+    .thisisme {
+        padding-bottom: 110px;
+        box-sizing: border-box;
+    }
+}
