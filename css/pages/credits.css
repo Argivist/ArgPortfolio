@@ -1,0 +1,132 @@
+/* Photo credits page. Loads after landing.css (navy/gold palette and photo).
+   Each borrowed photo hangs in a frame with a gallery-style label beside it. */
+
+/* The library photo (credited on this page) as the background, like a
+   gallery hall. Same pattern as landing.css, including the touch-device layer. */
+:root {
+    --page-bg: #786d5f; /* average colour of credits-bg.jpg, shown while it loads */
+
+    /* Library theme: walnut shelves, cream pages, brass from the dome. The
+       nav and footer pick these up, as each project category does. */
+    --nav-bg: #2a221b;
+    --nav-link-color: #f1e7d4;
+    --nav-link-hover-bg: #3a2f25;
+    --dropdown-bg: #3a2f25;
+    --active-bg: #4a3c2d;
+    --nav-link-active-color: #d8b26e;
+    --heading-color: #d8b26e;
+}
+
+/* Gallery frames and labels in the same warm tones. */
+.exhibit .frame img {
+    border-color: #efe6d3;
+}
+
+.exhibit .plate {
+    background: #f7f1e4;
+    border-top: 3px solid #b8925a;
+}
+
+.exhibit .plate .no,
+.exhibit .plate a {
+    color: #7a5a24;
+}
+
+body {
+    background-image: url('../../img/credits-bg.jpg');
+    background-position: center;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    body::before {
+        background-image: url('../../img/credits-bg.jpg');
+        background-position: center;
+    }
+}
+
+.credits {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px 20px 20px;
+}
+
+.credits .desc {
+    white-space: normal;
+}
+
+.changed {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* ---------- Exhibition labels ---------- */
+
+.exhibit {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 34px;
+    align-items: center;
+    max-width: 1050px;
+    margin: 50px auto 0;
+}
+
+.exhibit.flip .frame {
+    order: 2;
+}
+
+.exhibit .frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 10px solid #f4f1ea;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.exhibit .plate {
+    max-width: 330px;
+    padding: 22px 24px;
+    background: #fbfaf7;
+    color: #1f2a36;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.exhibit .plate .no {
+    font: 0.75rem Arial, sans-serif;
+    letter-spacing: 0.16em;
+    color: #8a6a1f;
+}
+
+.exhibit .plate h2 {
+    margin: 6px 0 4px;
+    font: normal 1.25rem / 1.3 Georgia, 'Times New Roman', serif;
+}
+
+.exhibit .plate .by {
+    margin: 0 0 12px;
+    font-style: italic;
+    color: #5c6b7a;
+}
+
+.exhibit .plate .meta {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #e3ddd0;
+    font: 0.82rem / 1.6 Arial, sans-serif;
+    color: #5c6b7a;
+}
+
+.exhibit .plate a {
+    color: #8a6a1f;
+}
+
+@media (max-width: 860px) {
+    .exhibit {
+        grid-template-columns: 1fr;
+    }
+
+    .exhibit.flip .frame {
+        order: 0;
+    }
+}

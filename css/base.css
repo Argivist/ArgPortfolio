@@ -79,3 +79,74 @@ h1 {
         margin-right: 6%;
     }
 }
+
+/* ---------- Site footer (every page) ----------
+   Two levels, like the navigation: the page's nav colour on top with the
+   contact links, and a darker shade of it below with copyright and credits.
+   It sits at the bottom of the .overlay, so it reaches the bottom of the
+   screen even on short pages. */
+
+.overlay:has(> .site-footer) {
+    padding-bottom: 110px;
+    box-sizing: border-box;
+    /* Fill the screen below the fixed nav's spacer, so the footer lands on
+       the bottom edge instead of just under it. */
+    min-height: calc(100vh - 35px);
+}
+
+.page-with-section-nav .overlay:has(> .site-footer) {
+    min-height: calc(100vh - 88px);
+}
+
+.site-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--nav-link-color);
+    font-family: Arial, sans-serif;
+}
+
+.site-footer a {
+    color: var(--nav-link-color);
+    text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--nav-link-active-color);
+}
+
+.footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 28px;
+    padding: 16px;
+    background-color: var(--nav-bg);
+    font-size: 15px;
+}
+
+.footer-sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 18px;
+    padding: 9px 16px;
+    background-color: color-mix(in srgb, var(--nav-bg) 72%, #000);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+}
+
+.footer-sub small {
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.footer-sub a {
+    opacity: 0.75;
+}
+
+.footer-sub a:hover {
+    opacity: 1;
+}
