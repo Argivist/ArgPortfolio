@@ -12,4 +12,12 @@
     });
   }, { rootMargin: "-45% 0px -45% 0px" });
   steps.forEach((s) => observer.observe(s));
+
+  // Respect "reduce motion": keep looping clips paused on their first frame.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".stage video").forEach((v) => {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
 })();
