@@ -1,0 +1,299 @@
+/* Profile page. Loads after landing.css (navy/gold palette, home photo).
+   Built from the profile prototypes: masthead (E) and the "Let's talk"
+   call to action (C). */
+
+:root {
+    --gold: #e0b860;
+    --text: #eef2f5;
+    --muted: #a9b6c3;
+    --card: rgba(24, 33, 43, 0.82);
+    --serif: Georgia, 'Times New Roman', serif;
+}
+
+.profile {
+    box-sizing: border-box;
+    padding: 40px 20px 60px;
+    color: var(--text);
+}
+
+.profile *,
+.profile *::before,
+.profile *::after {
+    box-sizing: border-box;
+}
+
+.profile p {
+    white-space: normal;
+}
+
+.card {
+    background: var(--card);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.kicker {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+/* ---------- Masthead (E) ---------- */
+
+.masthead {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: stretch;
+    max-width: 1150px;
+    margin: 0 auto 80px;
+}
+
+.masthead .text {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    margin-right: -80px;
+    padding: 56px 48px;
+}
+
+.masthead h1 {
+    margin: 0 0 20px;
+    color: var(--text);
+    text-align: left;
+    text-shadow: none;
+    font: normal 4.2rem / 1 var(--serif);
+}
+
+.masthead h1 em {
+    color: var(--gold);
+}
+
+.masthead .deck {
+    max-width: 480px;
+    margin: 0;
+    font: italic 1.25rem / 1.6 var(--serif);
+    color: var(--muted);
+}
+
+.masthead .hero-img {
+    min-height: 520px;
+    background: url('../../research/content/arap/00-team.jpg') center 35% / cover;
+}
+
+/* ---------- Let's talk (C) ---------- */
+
+.cta {
+    padding: 40px 20px 40px;
+    text-align: center;
+}
+
+.cta h2 {
+    margin: 0 0 18px;
+    font: normal 2.2rem var(--serif);
+}
+
+.btn {
+    display: inline-block;
+    margin: 0 6px;
+    padding: 12px 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn.primary {
+    background: var(--gold);
+    color: #1f2a36;
+}
+
+.btn.ghost {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 860px) {
+    .masthead {
+        grid-template-columns: 1fr;
+    }
+
+    .masthead .text {
+        margin-right: 0;
+        padding: 32px 24px;
+    }
+
+    .masthead h1 {
+        font-size: 2.8rem;
+    }
+
+    .masthead .hero-img {
+        min-height: 260px;
+        order: -1;
+    }
+}
+
+/* ---------- Story chapters (prototype H) ----------
+   A pinned picture on the left changes to match the chapter in the middle of
+   the screen (profile/js/scrolly.js); the chapters scroll past on the right. */
+
+.scrolly {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.stage {
+    position: sticky;
+    top: 120px;
+    height: calc(100vh - 170px);
+}
+
+.stage figure {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.stage figure.on {
+    opacity: 1;
+}
+
+.stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.stage figcaption {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.65);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.stage figcaption a {
+    color: var(--muted);
+}
+
+.steps {
+    padding: 10vh 0 0;
+}
+
+.step {
+    margin-bottom: 45vh;
+    padding: 28px;
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+}
+
+.step:last-child {
+    margin-bottom: 20vh;
+}
+
+.step.on {
+    opacity: 1;
+}
+
+.step h2 {
+    margin: 0 0 10px;
+    font: normal 1.7rem var(--serif);
+}
+
+.step p {
+    margin: 0 0 10px;
+    font: 1.05rem / 1.7 var(--serif);
+}
+
+.step a {
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ---------- Path and Skills (filled from profile/data/*.txt) ---------- */
+
+.after-story {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    max-width: 1150px;
+    margin: 70px auto 70px;
+}
+
+.after-story .card {
+    padding: 30px 34px;
+}
+
+.after-story h2 {
+    margin: 0 0 14px;
+    font: normal 1.5rem var(--serif);
+    color: var(--gold);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 16px;
+    padding: 9px 0;
+    font-family: var(--serif);
+}
+
+.row .when {
+    color: var(--gold);
+    font-size: 0.92rem;
+}
+
+.row .role {
+    font-size: 1.02rem;
+}
+
+.row .org {
+    display: block;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.skill-rows .row .when {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 860px) {
+    .scrolly,
+    .after-story {
+        grid-template-columns: 1fr;
+    }
+
+    .stage {
+        top: 100px;
+        height: 40vh;
+        z-index: 1;
+    }
+
+    .step {
+        margin-bottom: 40vh;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stage figure,
+    .step {
+        transition: none;
+    }
+}

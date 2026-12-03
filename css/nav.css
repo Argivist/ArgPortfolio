@@ -57,8 +57,12 @@
 
 /* A page-specific navigation bar, for example project categories. */
 .section-nav {
-    /* Match the primary navigation visually; only its vertical position differs. */
-    background-color: var(--nav-bg);
+    /* A darker shade of the page's own nav colour, so the two levels read as
+       one family but stay distinct. Works with every theme's --nav-bg; a
+       theme can set --section-nav-bg to choose its own shade. */
+    --section-bg: var(--section-nav-bg, color-mix(in srgb, var(--nav-bg) 72%, #000));
+    background-color: var(--section-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     position: fixed;
     top: 44px;
     left: 0;
@@ -101,6 +105,10 @@
     text-align: center;
     /* If you want each <li> to match nav’s background: */
     background-color: var(--nav-bg);
+}
+
+.section-nav > ul > li {
+    background-color: var(--section-bg);
 }
 
 /* Nav Links */

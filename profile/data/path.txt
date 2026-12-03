@@ -1,0 +1,16 @@
+# PATH: your roles, studies and milestones, shown on the Profile page.
+# One entry per line, in the order you want them shown (newest first).
+#
+#   dates | title | details
+#
+# - Separate the three parts with a | (vertical bar).
+# - "details" is optional: leave it off if you have nothing to add.
+# - Lines starting with # are notes like this one and are ignored.
+
+2025 – now | Developer & researcher, ARAP | Ashesi University · ROS 2 navigation for ADA
+Sept 2025 – now | Faculty assistant | Ashesi University · AI, OOP, Web, Game Development
+Nov 2023 – now | Software developer (started as an intern) | Raidtech · Eduline
+Jul – Aug 2025 | Environment design intern | DOBIISON Inc. · Unity
+May – Aug 2024 | Volunteer teacher | Hopscof Inc. · MS Office and Scratch
+2022 – 2025 | BSc Computer Science | Ashesi University · thesis on communicating autonomous vehicles
+2018 – 2021 | FIRST LEGO League robotics team, 3rd place twice | St. Augustine's College

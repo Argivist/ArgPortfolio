@@ -1,0 +1,13 @@
+# SKILLS: grouped skills and tools, shown on the Profile page.
+# One group per line, in the order you want them shown.
+#
+#   group | item, item, item
+#
+# - Separate the group name from its items with a | (vertical bar).
+# - Separate items with commas.
+# - Lines starting with # are notes like this one and are ignored.
+
+Languages | Python, C++, C#, JavaScript, Java, PHP, Dart, SQL, R
+Robotics | ROS / ROS 2, Gazebo, Nvidia Jetson
+Engines & 3D | Unity, Unreal Engine, Blender
+Frameworks | FastAPI, PyTorch
