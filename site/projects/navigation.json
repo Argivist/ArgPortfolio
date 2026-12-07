@@ -1,0 +1,96 @@
+{
+  "primaryItems": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Profile",
+      "href": "/profile/"
+    },
+    {
+      "label": "Research",
+      "href": "/research/"
+    }
+  ],
+  "projects": {
+    "label": "Projects",
+    "href": "/projects/",
+    "categories": [
+      {
+        "label": "Software and Web",
+        "href": "/projects/software-and-web/",
+        "color": "#5b8fd9"
+      },
+      {
+        "label": "AI & ML",
+        "href": "/projects/ai-ml/",
+        "color": "#e3ad8e"
+      },
+      {
+        "label": "Robotics & Hardware",
+        "href": "/projects/robotics-and-hardware/",
+        "color": "#b73529"
+      },
+      {
+        "label": "Game Development",
+        "href": "/projects/game/",
+        "color": "#8a2be2"
+      },
+      {
+        "label": "Blender",
+        "href": "/projects/blender/",
+        "color": "#f57900"
+      }
+    ]
+  },
+  "photography": {
+    "label": "Photography",
+    "href": "https://www.instagram.com/theworldinoneseye/"
+  },
+  "contact": {
+    "label": "Contact",
+    "href": "/contact/",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/hutton-amison-addy-48647b22b/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://www.github.com/Argivist"
+      },
+      {
+        "label": "Email",
+        "href": "mailto:hutton.amisonaddy2@gmail.com"
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://www.github.com/Argivist"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/hutton-amison-addy-48647b22b/"
+      },
+      {
+        "label": "Email",
+        "href": "mailto:hutton.amisonaddy2@gmail.com"
+      },
+      {
+        "label": "Photography",
+        "href": "https://www.instagram.com/theworldinoneseye/"
+      }
+    ],
+    "copyright": "© 2026 Hutton Amison-Addy",
+    "subLinks": [
+      {
+        "label": "Photo credits",
+        "href": "/credits/"
+      }
+    ]
+  }
+}

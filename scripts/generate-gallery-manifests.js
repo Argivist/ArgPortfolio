@@ -1,7 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(__dirname, "..");
+// The served site lives in site/; scripts/ sits beside it.
+const root = path.resolve(__dirname, "..", "site");
 const projectsDirectory = path.join(root, "projects");
 
 // Every project category, plus the research page, which uses the same layout.

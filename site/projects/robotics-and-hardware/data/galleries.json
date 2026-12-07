@@ -1,0 +1,10 @@
+{
+  "mips-cpu": [
+    "01-datapath.jpg",
+    "02-alu.jpg",
+    "03-register-16-bit.jpg",
+    "04-register-8-bit.jpg",
+    "05-ram-after-three-runs.jpg",
+    "06-vivado-simulation.jpg"
+  ]
+}

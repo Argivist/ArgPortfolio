@@ -1,0 +1,60 @@
+/* Core page theme: home, projects index, research and contact.
+   Ink navy with a muted gold accent over the home background photo.
+   Load it after the component stylesheets; research.css and contact.css
+   load after it and add only what their pages need. */
+
+:root {
+    --nav-bg: #1f2a36;
+    --nav-link-color: #eef2f5;
+    --nav-link-hover-bg: #2c3b4b;
+    --dropdown-bg: #2c3b4b;
+    --active-bg: #3d5166;
+    --nav-link-active-color: #e0b860;
+
+    --page-bg: #93b0ad; /* average colour of home.jpeg, shown while it loads */
+
+    --heading-color: #e0b860;
+    --heading-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+
+    /* Translucent ink panels that sit on the photo (research rows, contact cards). */
+    --list-card-bg: rgba(24, 33, 43, 0.82);
+    --list-card-hover-bg: rgba(24, 33, 43, 0.92);
+    --list-card-text: #eef2f5;
+    --list-card-muted: #a9b6c3;
+    --list-card-accent: #e0b860;
+    --list-card-accent-text: #e0b860;
+}
+
+body {
+    background-image: url('../../img/home.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 15%;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito Sans', Arial, sans-serif;
+}
+
+/* The overlay keeps base.css's neutral black tint: a coloured tint flattens
+   the photo, while plain black lets it keep its own colours. */
+
+/* Touch devices (iOS Safari in particular) ignore background-attachment:
+   fixed and stretch the photo over the whole page height. Pin the photo to a
+   fixed layer behind the page instead, which looks the same as on desktop. */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        background-image: none;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url('../../img/home.jpeg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center 15%;
+    }
+}

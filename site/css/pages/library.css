@@ -1,0 +1,37 @@
+/* Library theme, shared by the Research and Photo credits pages. Loads after
+   landing.css. Background: the Maughan Library, King's College London (Colin,
+   CC BY-SA 4.0, credited on /credits/). Colours: walnut shelves, cream pages
+   and brass from the dome. The nav and footer pick these up, as each project
+   category does. */
+
+:root {
+    --page-bg: #786d5f; /* average colour of credits-bg.jpg, shown while it loads */
+
+    --nav-bg: #2a221b;
+    --nav-link-color: #f1e7d4;
+    --nav-link-hover-bg: #3a2f25;
+    --dropdown-bg: #3a2f25;
+    --active-bg: #4a3c2d;
+    --nav-link-active-color: #d8b26e;
+    --heading-color: #d8b26e;
+
+    /* Research cards in walnut instead of navy. */
+    --list-card-bg: rgba(36, 29, 23, 0.86);
+    --list-card-hover-bg: rgba(36, 29, 23, 0.94);
+    --list-card-text: #f1e7d4;
+    --list-card-muted: #bfae96;
+    --list-card-accent: #d8b26e;
+    --list-card-accent-text: #d8b26e;
+}
+
+body {
+    background-image: url('../../img/credits-bg.jpg');
+    background-position: center;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    body::before {
+        background-image: url('../../img/credits-bg.jpg');
+        background-position: center;
+    }
+}

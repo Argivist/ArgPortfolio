@@ -1,0 +1,58 @@
+/* Robotics category theme: the red and white of the background image
+   (img/robotics_bg.jpg). Red nav bar, white for the selected item, white
+   headings so they read on the red. */
+
+:root {
+    --nav-bg: #b73529;                /* the image's red */
+    --nav-link-color: #fff;
+    --nav-link-hover-bg: #962a21;     /* darker red */
+    --dropdown-bg: #85251d;
+    --active-bg: #f4f6f8;             /* the robot's off-white */
+    --nav-link-active-color: #b73529;
+
+    --heading-color: #fff;
+    --heading-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+
+    /* Red tint over gallery preview boxes. */
+    --preview-box-mask: rgba(183, 53, 41, 0.4);
+
+    /* The image's red, shown while it loads. */
+    --page-bg: #b73529;
+}
+
+/* The selected item's red text sits on white, but hover turns the background
+   dark red, where red text disappears. Hovered links get white text instead. */
+.primary-nav > ul > li > a:hover,
+.section-nav > ul > li > a:hover,
+.dropdown-content li a:hover {
+    color: #fff;
+}
+
+body {
+    font-family: 'Nunito Sans', Arial, sans-serif; /* the site font; landing.css isn't loaded here */
+    background-image: url('../img/robotics_bg.jpg');
+    background-position: center right; /* keep the robot in view on narrow screens */
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Touch devices (iOS Safari in particular) ignore background-attachment:
+   fixed and stretch the photo over the whole page height. Pin the photo to a
+   fixed layer behind the page instead, which looks the same as on desktop. */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        background-image: none;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url('../img/robotics_bg.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center right;
+    }
+}

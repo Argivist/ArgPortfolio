@@ -1,0 +1,60 @@
+/* AI & Machine Learning category theme.
+   Background: "Deep Dream of Electric Sheep" (Calhoun Press, CC BY-SA 4.0,
+   credited on /credits/): a photo of sheep run through DeepDream, which
+   exaggerates the patterns an image-recognition network sees.
+   Colours come from the image: horn brown for the bars, wool cream for the
+   text, and the peach of the DeepDream fringes for headings. */
+
+:root {
+    --nav-bg: #3a2e26;                /* dark horn brown */
+    --nav-link-color: #ecdcc8;        /* wool cream */
+    --nav-link-hover-bg: #5a4332;     /* lighter brown */
+    --dropdown-bg: #2c231d;
+    --active-bg: #ecdcc8;             /* wool cream */
+    --nav-link-active-color: #7f4726; /* horn brown */
+
+    --heading-color: #e3ad8e;         /* DeepDream peach */
+    --heading-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+
+    /* Brown tint over gallery preview boxes. */
+    --preview-box-mask: rgba(127, 71, 38, 0.4);
+
+    /* Average colour of the background image, shown while it loads. */
+    --page-bg: #615850;
+}
+
+/* Hover turns the selected item's background brown, where brown text would
+   disappear; hovered links get cream text instead. */
+.primary-nav > ul > li > a:hover,
+.section-nav > ul > li > a:hover,
+.dropdown-content li a:hover {
+    color: #ecdcc8;
+}
+
+body {
+    background-image: url('../img/ai_ml_bg.jpg');
+    background-position: center top; /* keep the sheep's faces in view */
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Touch devices (iOS Safari in particular) ignore background-attachment:
+   fixed and stretch the photo over the whole page height. Pin the photo to a
+   fixed layer behind the page instead, which looks the same as on desktop. */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        background-image: none;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url('../img/ai_ml_bg.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center top;
+    }
+}

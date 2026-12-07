@@ -2,10 +2,33 @@
 
 Personal Digital Portfolio
 
+## Layout
+
+```text
+site/              Everything the website serves. Vercel publishes this folder
+                   (see vercel.json), so site/projects/ is /projects/ online.
+  index.html       Home page
+  404.html         Not-found page
+  profile/         Profile page
+  projects/        Projects index and one folder per category
+  research/        Research page
+  contact/         Contact page
+  credits/         Photo credits page
+  css/             Shared stylesheets (see below)
+  img/             Shared images and icons
+scripts/           Node scripts that generate gallery and navigation data
+templates/         Starter folder for a new project category (not published)
+docs/projects.md   How project categories, items.csv and the top five work
+package.json       npm shortcuts for those scripts
+vercel.json        Deployment settings: output folder and cache headers
+```
+
+To preview locally, serve the site folder, e.g. `python -m http.server 8765 -d site`.
+
 ## Stylesheets
 
 ```text
-css/
+site/css/
   theme.css        Design tokens (:root variables). Every page loads this first.
   base.css         Reset plus the elements shared by every page
   nav.css          Navigation bars and dropdowns

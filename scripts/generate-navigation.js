@@ -1,7 +1,7 @@
 // const fs = require("fs");
 // const path = require("path");
 
-// const root = path.resolve(__dirname, "..");
+// const root = path.resolve(__dirname, "..", "site");
 // const navigation = JSON.parse(fs.readFileSync(path.join(root, "projects", "navigation.json"), "utf8"));
 
 // for (const filePath of findHtmlFiles(root)) {
@@ -100,7 +100,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(__dirname, "..");
+// The served site lives in site/; scripts/ sits beside it.
+const root = path.resolve(__dirname, "..", "site");
 
 const navigation = JSON.parse(
   fs.readFileSync(
@@ -119,6 +120,7 @@ for (const filePath of findHtmlFiles(root)) {
 
   html = replaceNav(html, "primary-nav", primaryMarkup);
   html = replaceNav(html, "section-nav", sectionMarkup);
+  html = replaceFooter(html, renderFooter());
 
   // Remove old navigation JS if it exists
   html = html.replace(
@@ -138,7 +140,8 @@ function findHtmlFiles(directory) {
   const ignored = new Set([
     ".git",
     ".history",
-    "node_modules"
+    "node_modules",
+    "prototype" // local design mock-ups with their own switcher bars
   ]);
 
   const files = [];
@@ -187,6 +190,56 @@ function replaceNav(html, className, content) {
     pattern,
     `$1\n${content}\n$2`
   );
+}
+
+
+/*
+ * FOOTER
+ *
+ * Fills every <footer class="site-footer"> from navigation.json's "footer"
+ * entry, the same way the nav bars are filled. A page without that element
+ * gets no footer; templates/project-category/index.html already has one.
+ */
+function replaceFooter(html, content) {
+  if (!content) {
+    return html;
+  }
+
+  const pattern =
+    /(<footer\b[^>]*\bclass=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>)[\s\S]*?(<\/footer>)/g;
+
+  return html.replace(pattern, `$1\n${content}\n      $2`);
+}
+
+
+function renderFooter() {
+  const footer = navigation.footer;
+  if (!footer) {
+    return "";
+  }
+
+  const link = (item) =>
+    `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+
+  const main = (footer.links || [])
+    .map((item) => `          ${link(item)}`)
+    .join("\n");
+
+  const sub = [
+    footer.copyright ? `          <small>${escapeHtml(footer.copyright)}</small>` : "",
+    ...(footer.subLinks || []).map((item) => `          ${link(item)}`)
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return [
+    `        <div class="footer-main">`,
+    main,
+    `        </div>`,
+    `        <div class="footer-sub">`,
+    sub,
+    `        </div>`
+  ].join("\n");
 }
 
 

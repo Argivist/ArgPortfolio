@@ -1,0 +1,19 @@
+# Top five projects
+
+# One project per line:   category / Project title
+#   category  = the folder name under projects/ (game, blender, robotics-and-hardware,
+#               software-and-web, ai-ml)
+#   title     = the project's "header" exactly as written in that folder's
+#               data/items.csv (capitals don't matter)
+#
+# Optional: add  | short blurb  at the end to replace the write-up shown on
+# the shelf. Without it, the opening of the project's description is used.
+#
+# Lines starting with # are ignored. Keep it to five; any extra lines are skipped.
+# Every project not listed here appears in the tiles below the top five.
+
+game / FarmVet (working title)
+blender / F-22 Mockup | A hard-surface model of the F-22 Raptor, built and rendered in Blender.
+software-and-web / CommunityAPI
+robotics-and-hardware / 16-bit CPU and 32-bit MIPS Processor
+ai-ml / PII Detection

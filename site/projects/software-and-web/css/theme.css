@@ -1,0 +1,50 @@
+/* Software and Web category theme: an isometric grid of coloured app tiles
+   (img/software_web_bg.svg) on a dark navy. Navy nav bar from the image's
+   background, with the category's blue as the accent. */
+
+:root {
+    --nav-bg: #151b26;                /* the image's background */
+    --nav-link-color: #eef2f5;
+    --nav-link-hover-bg: #23324a;
+    --dropdown-bg: #1c2636;
+    --active-bg: #3d8bfd;             /* the tiles' bright blue */
+    --nav-link-active-color: #8fbcff;
+
+    --heading-color: #8fbcff;
+    --heading-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+
+    /* Blue tint over gallery preview boxes. */
+    --preview-box-mask: rgba(61, 139, 253, 0.35);
+
+    /* The image's background, shown while it loads. */
+    --page-bg: #151b26;
+}
+
+body {
+    font-family: 'Nunito Sans', Arial, sans-serif; /* the site font; landing.css isn't loaded here */
+    background-image: url('../img/software_web_bg.svg');
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Touch devices (iOS Safari in particular) ignore background-attachment:
+   fixed and stretch the photo over the whole page height. Pin the image to a
+   fixed layer behind the page instead, which looks the same as on desktop. */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        background-image: none;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url('../img/software_web_bg.svg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+}
